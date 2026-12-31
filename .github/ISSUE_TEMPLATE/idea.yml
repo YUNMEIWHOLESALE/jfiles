@@ -1,0 +1,9 @@
+name: Idea / 想法
+description: Something you wish JFiles could do
+labels: [idea]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to do? / 你想完成什麼？
+    validations:
+      required: true

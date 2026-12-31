@@ -1,0 +1,19 @@
+name: Bug report / 回報問題
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect? / 發生什麼事？原本應該怎樣？
+      description: Screenshots help. Please hide private file names first. / 可以附圖，請先遮住私人檔名。
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Steps / 怎麼重現
+  - type: input
+    attributes:
+      label: System and JFiles version / 系統與版本
+      placeholder: Windows 11, JFiles 0.2.0
+    validations:
+      required: true

@@ -1,10 +1,14 @@
 # Push a tag such as v0.2.0 to build all three systems and publish a release.
+# Changing this file in a pull request, or starting it by hand, builds everything but publishes nothing.
 name: Release
 on:
   push:
     tags: ["v*"]
+  pull_request:
+    paths: [.github/workflows/release.yml]
+  workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     strategy:
@@ -28,7 +32,10 @@ jobs:
           path: ${{ matrix.out }}
   publish:
     needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
